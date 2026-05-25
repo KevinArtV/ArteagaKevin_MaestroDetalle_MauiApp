@@ -144,3 +144,29 @@ MaestroDetalle_MauiApp
 2.  Carga de trabajo instalada: **Desarrollo para plataformas móviles con .NET (.NET MAUI)**.
 3.  SDK de .NET 8.0 o posterior.
 4.  Emulador de Android configurado o dispositivo físico para pruebas de depuración.
+
+## Demo
+<img width="1919" height="1140" alt="Screenshot_1" src="https://github.com/user-attachments/assets/70e3ffae-ac4e-4cab-9d34-73730e1096df" />
+<img width="1919" height="1137" alt="Screenshot_2" src="https://github.com/user-attachments/assets/a4b91c46-0ec8-45fe-be5d-d70126e94350" />
+<img width="1919" height="1128" alt="Screenshot_3" src="https://github.com/user-attachments/assets/17d9a244-8816-421a-9e55-1d8021bb7f99" />
+<img width="1919" height="1115" alt="Screenshot_4" src="https://github.com/user-attachments/assets/4740d250-e82b-4f46-a5f5-b3a0304c7c94" />
+<img width="1919" height="1134" alt="Screenshot_5" src="https://github.com/user-attachments/assets/75ca8f6b-d5c3-406c-8c5e-b46fd11e5c5f" />
+<img width="1919" height="1122" alt="Screenshot_6" src="https://github.com/user-attachments/assets/40b3edf0-aa63-4cbb-91e8-624a89c6e4fb" />
+<img width="1919" height="1121" alt="Screenshot_7" src="https://github.com/user-attachments/assets/26793c5f-2b5f-4e3d-bfc1-51c4e1d85a37" />
+<img width="1919" height="1126" alt="Screenshot_8" src="https://github.com/user-attachments/assets/84cd813b-f66c-4031-935e-4c1bc092e51e" />
+<img width="1919" height="1128" alt="Screenshot_9" src="https://github.com/user-attachments/assets/17338232-2eb0-4982-8638-29a73634786c" />
+<img width="1911" height="1131" alt="Screenshot_10" src="https://github.com/user-attachments/assets/61d9fb07-36ec-449a-b476-1df0c3ff0a0e" />
+<img width="1919" height="1125" alt="Screenshot_11" src="https://github.com/user-attachments/assets/98dc9e96-7618-4be1-bd75-8d8725c25324" />
+<img width="607" height="1136" alt="Screenshot_12" src="https://github.com/user-attachments/assets/477036ba-95da-4e32-8fc4-74def4454ab7" />
+<img width="611" height="1135" alt="Screenshot_13" src="https://github.com/user-attachments/assets/08e44337-050d-466d-80d1-0da9008c3557" />
+<img width="607" height="1132" alt="Screenshot_14" src="https://github.com/user-attachments/assets/d83ae5b3-c559-4749-8678-212de9a620f2" />
+<img width="609" height="1134" alt="Screenshot_15" src="https://github.com/user-attachments/assets/c33e1c63-084f-466a-b234-0669d85a8e6b" />
+<img width="603" height="1137" alt="Screenshot_16" src="https://github.com/user-attachments/assets/c64b4641-a1e6-4549-b270-6bd88938966e" />
+<img width="608" height="1132" alt="Screenshot_17" src="https://github.com/user-attachments/assets/8aa7348d-bb38-4047-a7f2-381160a8fe8c" />
+<img width="607" height="1141" alt="Screenshot_18" src="https://github.com/user-attachments/assets/a8e36e38-dbc4-4bcb-ae22-a6c4a2ac564e" />
+<img width="610" height="1137" alt="Screenshot_19" src="https://github.com/user-attachments/assets/01d65676-43bf-413b-b081-1f33b86266eb" />
+<img width="603" height="1148" alt="Screenshot_20" src="https://github.com/user-attachments/assets/ca29a72e-89a3-439a-9c05-d1531a5c7460" />
+<img width="607" height="1138" alt="Screenshot_21" src="https://github.com/user-attachments/assets/91ef307b-3be5-4572-85b9-4dcfaf9f5e93" />
+<img width="604" height="1137" alt="Screenshot_22" src="https://github.com/user-attachments/assets/c5b9b3e7-fc57-481e-ad3d-f5b431a7e64e" />
+<img width="606" height="1141" alt="Screenshot_23" src="https://github.com/user-attachments/assets/34b61e79-1dce-45ff-940a-1fa8d690a744" />
+
