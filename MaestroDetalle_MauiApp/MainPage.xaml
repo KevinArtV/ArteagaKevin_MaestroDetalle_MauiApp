@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MaestroDetalle_MauiApp.Models"
+             x:Class="MaestroDetalle_MauiApp.MainPage"
+             Title="Flota de Autobuses"
+             BackgroundColor="#F4F5F7">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="20" RowSpacing="15">
+        
+        <!-- Header Banner with Title & Create Button -->
+        <Border Grid.Row="0" StrokeThickness="0" BackgroundColor="#512BD4" StrokeShape="RoundRectangle 16" Padding="20">
+            <Grid ColumnDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                    <Label Text="Cooperativa Trans-Vía" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Control y Monitoreo de Unidades" FontSize="12" TextColor="#D1C4E9" />
+                </VerticalStackLayout>
+                
+                <Button Grid.Column="1" Text="Agregar Bus" Clicked="OnAddAutobusClicked" BackgroundColor="White" TextColor="#512BD4" FontSize="13" FontAttributes="Bold" HeightRequest="45" CornerRadius="10" Padding="15,0" VerticalOptions="Center">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="FAS" Glyph="&#xf067;" Size="14" Color="#512BD4" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Search Bar -->
+        <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="5,0">
+            <SearchBar x:Name="BusSearchBar" Placeholder="Buscar por Conductor, Ruta o Marca..." TextChanged="OnSearchTextChanged" BackgroundColor="Transparent" TextColor="#212121" CancelButtonColor="#512BD4" />
+        </Border>
+
+        <!-- CollectionView of Buses -->
+        <CollectionView Grid.Row="2" x:Name="BusesCollectionView" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="12" Padding="40" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="&#xf207;" FontFamily="FAS" FontSize="56" TextColor="#B0BEC5" HorizontalOptions="Center" />
+                    <Label Text="No se encontraron autobuses" FontSize="15" FontAttributes="Bold" TextColor="#757575" HorizontalOptions="Center" />
+                    <Label Text="Use el botón superior para registrar el primer autobús" FontSize="12" TextColor="#9E9E9E" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Autobus">
+                    <Border StrokeThickness="0" BackgroundColor="White" StrokeShape="RoundRectangle 14" Padding="16" Margin="0,0,0,12">
+                        <!-- Gesture recognizer to navigate to Details when card is tapped -->
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAutobusTapped" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="Auto, *, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="6" ColumnSpacing="15">
+                            
+                            <!-- Bus Number Badge -->
+                            <Border Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" WidthRequest="55" HeightRequest="55" BackgroundColor="#E8EAF6" StrokeShape="RoundRectangle 27" StrokeThickness="0" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Label Text="&#xf207;" FontFamily="FAS" FontSize="24" TextColor="#512BD4" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+
+                            <!-- Conductor Name -->
+                            <Label Grid.Column="1" Grid.Row="0" Text="{Binding Conductor}" FontSize="16" FontAttributes="Bold" TextColor="#212121" MaxLines="1" LineBreakMode="TailTruncation" />
+
+                            <!-- Route -->
+                            <Label Grid.Column="1" Grid.Row="1" Text="{Binding Ruta, StringFormat='Ruta: \{0\}'}" FontSize="13" TextColor="#616161" MaxLines="1" LineBreakMode="TailTruncation" />
+
+                            <!-- Badges in Column 2 -->
+                            <VerticalStackLayout Grid.Column="2" Grid.Row="0" Grid.RowSpan="2" Spacing="6" HorizontalOptions="End" VerticalOptions="Center">
+                                <Border BackgroundColor="#E8F5E9" StrokeThickness="0" Padding="8,3" StrokeShape="RoundRectangle 6" HorizontalOptions="End">
+                                    <Label Text="{Binding Capacidad, StringFormat='\{0\} as.'}" FontSize="10" FontAttributes="Bold" TextColor="#2E7D32" />
+                                </Border>
+                                <Border BackgroundColor="#E0F7FA" StrokeThickness="0" Padding="8,3" StrokeShape="RoundRectangle 6" HorizontalOptions="End">
+                                    <Label Text="{Binding Marca}" FontSize="10" FontAttributes="Bold" TextColor="#00838F" MaxLines="1" LineBreakMode="TailTruncation" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Divider line -->
+                            <BoxView Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" HeightRequest="1" BackgroundColor="#EEEEEE" Margin="0,5,0,5" />
+
+                            <!-- CRUD Actions at bottom of card -->
+                            <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" ColumnDefinitions="*, Auto, Auto" Margin="0,5,0,0">
+                                <Label Grid.Column="0" Text="Toca para ver viajes ➔" FontSize="11" TextColor="#757575" FontAttributes="Italic" VerticalOptions="Center" />
+                                
+                                <Button Grid.Column="1" Text="Editar" Clicked="OnEditAutobusClicked" CommandParameter="{Binding .}" FontSize="11" FontAttributes="Bold" TextColor="#512BD4" BackgroundColor="#F5F5F5" HeightRequest="34" CornerRadius="6" Padding="12,0" Margin="0,0,8,0">
+                                    <Button.ImageSource>
+                                        <FontImageSource FontFamily="FAS" Glyph="&#xf044;" Size="12" Color="#512BD4" />
+                                    </Button.ImageSource>
+                                </Button>
+                                <Button Grid.Column="2" Text="Eliminar" Clicked="OnDeleteAutobusClicked" CommandParameter="{Binding .}" FontSize="11" FontAttributes="Bold" TextColor="#C62828" BackgroundColor="#FFEBEE" HeightRequest="34" CornerRadius="6" Padding="12,0">
+                                    <Button.ImageSource>
+                                        <FontImageSource FontFamily="FAS" Glyph="&#xf1f8;" Size="12" Color="#C62828" />
+                                    </Button.ImageSource>
+                                </Button>
+                            </Grid>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

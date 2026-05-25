@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MaestroDetalle_MauiApp.Views.AddEditViajePage"
+             Title="Programar Viaje"
+             BackgroundColor="#F4F5F7">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="24" VerticalOptions="Start">
+
+            <!-- Title Header Card -->
+            <Border StrokeThickness="0" BackgroundColor="#512BD4" StrokeShape="RoundRectangle 12" Padding="20">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="HeaderTitleLabel" Text="Programar Nuevo Viaje" FontSize="20" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Text="Defina la ruta, horario y costo del viaje" FontSize="12" TextColor="#D1C4E9" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Form Card -->
+            <Border StrokeThickness="0" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="20">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Origen -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ciudad de Origen" FontSize="14" FontAttributes="Bold" TextColor="#212121" />
+                        <Entry x:Name="OrigenEntry" Placeholder="Ej. Quito" BackgroundColor="#F5F5F5" TextColor="#212121" ClearButtonVisibility="WhileEditing" HeightRequest="45" />
+                    </VerticalStackLayout>
+
+                    <!-- Destino -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ciudad de Destino" FontSize="14" FontAttributes="Bold" TextColor="#212121" />
+                        <Entry x:Name="DestinoEntry" Placeholder="Ej. Guayaquil" BackgroundColor="#F5F5F5" TextColor="#212121" ClearButtonVisibility="WhileEditing" HeightRequest="45" />
+                    </VerticalStackLayout>
+
+                    <!-- Fecha -->
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Fecha de Salida" FontSize="14" FontAttributes="Bold" TextColor="#212121" />
+                            <DatePicker x:Name="FechaPicker" MinimumDate="2026-01-01" Format="dd/MM/yyyy" BackgroundColor="#F5F5F5" TextColor="#212121" HeightRequest="45" />
+                        </VerticalStackLayout>
+
+                        <!-- Hora -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Hora de Salida" FontSize="14" FontAttributes="Bold" TextColor="#212121" />
+                            <TimePicker x:Name="HoraPicker" Format="HH:mm" BackgroundColor="#F5F5F5" TextColor="#212121" HeightRequest="45" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Tarifa -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Costo de Tarifa ($)" FontSize="14" FontAttributes="Bold" TextColor="#212121" />
+                        <Entry x:Name="TarifaEntry" Placeholder="Ej. 12.50" Keyboard="Numeric" BackgroundColor="#F5F5F5" TextColor="#212121" ClearButtonVisibility="WhileEditing" HeightRequest="45" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Button Grid.Column="0" Text="Cancelar" Clicked="OnCancelClicked" BackgroundColor="Transparent" TextColor="#512BD4" BorderColor="#512BD4" BorderWidth="1" HeightRequest="50" CornerRadius="10" FontAttributes="Bold" />
+                <Button Grid.Column="1" Text="Guardar" Clicked="OnSaveClicked" BackgroundColor="#512BD4" TextColor="White" HeightRequest="50" CornerRadius="10" FontAttributes="Bold" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

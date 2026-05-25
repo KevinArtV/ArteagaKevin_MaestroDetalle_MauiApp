@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MaestroDetalle_MauiApp.Views.DetalleAutobusPage"
+             Title="Detalles del Autobús"
+             BackgroundColor="#F4F5F7">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+        
+        <!-- Header: Bus Details Card -->
+        <Border Grid.Row="0" StrokeThickness="0" BackgroundColor="White" StrokeShape="RoundRectangle 16" Padding="20" Margin="0,0,0,15">
+            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="20">
+                
+                <!-- Large Bus Icon / Visualizer -->
+                <Border Grid.Column="0" WidthRequest="70" HeightRequest="70" BackgroundColor="#E8EAF6" StrokeShape="RoundRectangle 35" StrokeThickness="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="&#xf207;" FontFamily="FAS" FontSize="30" TextColor="#512BD4" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Text Info -->
+                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                    <Label x:Name="ConductorLabel" Text="Juan Pérez" FontSize="20" TextColor="#512BD4" FontAttributes="Bold" />
+                    <Label x:Name="RutaLabel" Text="Ruta: Terminal - Norte" FontSize="14" TextColor="#616161" />
+                    
+                    <HorizontalStackLayout Spacing="15" Margin="0,4,0,0">
+                        <Border BackgroundColor="#E8F5E9" StrokeThickness="0" Padding="8,4" StrokeShape="RoundRectangle 6">
+                            <Label x:Name="CapacidadLabel" Text="45 as." FontSize="11" FontAttributes="Bold" TextColor="#2E7D32" />
+                        </Border>
+                        <Border BackgroundColor="#E0F7FA" StrokeThickness="0" Padding="8,4" StrokeShape="RoundRectangle 6">
+                            <Label x:Name="MarcaLabel" Text="Mercedes" FontSize="11" FontAttributes="Bold" TextColor="#00838F" />
+                        </Border>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Body: Trips List Section -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <Grid ColumnDefinitions="*, Auto" Margin="0,5,0,5">
+                <Label Grid.Column="0" Text="Viajes Programados" FontSize="16" FontAttributes="Bold" TextColor="#212121" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Programar Viaje" FontSize="12" Clicked="OnAddViajeClicked" BackgroundColor="#512BD4" TextColor="White" HeightRequest="38" CornerRadius="8" FontAttributes="Bold" Padding="12,0">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="FAS" Glyph="&#xf067;" Size="12" Color="White" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+
+            <!-- CollectionView for Trips -->
+            <CollectionView x:Name="ViajesCollectionView" SelectionMode="None" Margin="0,5,0,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Spacing="10" Padding="30" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="&#xf133;" FontFamily="FAS" FontSize="48" TextColor="#B0BEC5" HorizontalOptions="Center" />
+                        <Label Text="No hay viajes programados" FontSize="14" TextColor="#757575" HorizontalOptions="Center" />
+                        <Label Text="Use el botón superior para programar un viaje" FontSize="11" TextColor="#9E9E9E" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeThickness="0" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="15" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="6">
+                                
+                                <!-- Route Trayecto -->
+                                <Label Grid.Column="0" Grid.Row="0" Text="{Binding Trayecto}" FontSize="15" FontAttributes="Bold" TextColor="#212121" />
+                                
+                                <!-- Date & Time -->
+                                <Label Grid.Column="0" Grid.Row="1" Text="{Binding InfoFechaHora}" FontSize="12" TextColor="#616161" />
+                                
+                                <!-- Ticket Tariff -->
+                                <HorizontalStackLayout Grid.Column="0" Grid.Row="2" Spacing="5" VerticalOptions="Center">
+                                    <Label Text="Tarifa:" FontSize="12" TextColor="#757575" />
+                                    <Label Text="{Binding InfoTarifa}" FontSize="13" FontAttributes="Bold" TextColor="#E53935" />
+                                </HorizontalStackLayout>
+
+                                <!-- Edit & Delete Operations -->
+                                <HorizontalStackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Spacing="10" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Button Text="&#xf044;" FontFamily="FAS" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#F5F5F5" TextColor="#512BD4" Clicked="OnEditViajeClicked" CommandParameter="{Binding .}" Padding="0" />
+                                    <Button Text="&#xf1f8;" FontFamily="FAS" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#FFEBEE" TextColor="#C62828" Clicked="OnDeleteViajeClicked" CommandParameter="{Binding .}" Padding="0" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- Footer Back navigation shortcut -->
+        <Button Grid.Row="2" Text="Volver a la Lista" Clicked="OnBackClicked" BackgroundColor="Transparent" TextColor="#616161" FontSize="13" HeightRequest="45" />
+
+    </Grid>
+</ContentPage>
