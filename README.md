@@ -1,0 +1,1 @@
+# MaestroDetalle_MauiApp
