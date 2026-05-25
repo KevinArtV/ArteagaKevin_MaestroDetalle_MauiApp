@@ -1,4 +1,5 @@
 # MaestroDetalle_MauiApp
+
 Este repositorio contiene una aplicación móvil multiplataforma desarrollada con **.NET MAUI** (Multi-platform App UI) para el control y monitoreo de unidades de transporte de una cooperativa de autobuses. La aplicación implementa un patrón clásico de **Maestro-Detalle (Master-Detail)** para gestionar la flota de autobuses (Maestro) y los viajes programados para cada unidad (Detalle).
 
 ---
@@ -9,34 +10,35 @@ La aplicación sigue un enfoque de diseño limpio, estructurado y modular, separ
 
 ```mermaid
 graph TD
-    subgraph Capa de Presentación (Views)
+    subgraph "Capa de Presentación (Views)"
         A[MainPage.xaml] -->|Navega a| B[DetalleAutobusPage.xaml]
         A -->|Navega a| C[AddEditAutobusPage.xaml]
         B -->|Navega a| D[AddEditViajePage.xaml]
     end
 
-    subgraph Capa de Control y Navegación
-        E[AppShell / Code-Behind] -->|Paso de parámetros QueryProperty| A
+    subgraph "Capa de Control y Navegación"
+        E["AppShell / Code-Behind"] -->|Paso de parámetros QueryProperty| A
         E -->|Parámetros de Navegación| B
     end
 
-    subgraph Capa de Acceso a Datos (Services)
-        F[DatabaseService.cs <Singleton>]
+    subgraph "Capa de Acceso a Datos (Services)"
+        F["DatabaseService.cs (Singleton)"]
     end
 
-    subgraph Capa de Modelos (Models)
+    subgraph "Capa de Modelos (Models)"
         G[Autobus.cs]
         H[Viaje.cs]
     end
 
-    subgraph Almacenamiento Embebido
-        I[(SQLite DB: cooperativa.db)]
+    subgraph "Almacenamiento Embebido"
+        I["SQLite DB: cooperativa.db"]
     end
 
     A & B & C & D -->|Consumen| F
     F -->|Mapea ORM con Dapper| G & H
     F -->|CRUD Queries via Dapper| I
 ```
+
 
 ### 1. Capa de Modelos (Domain / Models)
 Representa las entidades del dominio de la aplicación, implementadas como objetos planos de C# (POCOs) independientes de la interfaz de usuario:
